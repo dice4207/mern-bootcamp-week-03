@@ -1,3 +1,4 @@
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sampleTasks } from '../src/sampleData.js';
 import { addTask, filterByStatus, completeTask, getStats } from '../src/taskManager.js';
@@ -30,7 +31,4 @@ const cases = [
   }],
   ['functions leave their input unchanged', () => assert.deepEqual(sampleTasks, snapshot)],
 ];
-for (const [name, check] of cases) {
-  try { check(); console.log('PASS', name); }
-  catch (error) { process.exitCode = 1; console.error('FAIL', name, '\n', error.message); }
-}
+for (const [name, check] of cases) test(name, check);
